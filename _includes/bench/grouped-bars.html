@@ -11,7 +11,7 @@
 {%- endfor -%}
 {%- assign gmax = 0 -%}
 {%- for it in g.items -%}{%- for v in it.values -%}{%- if v > gmax -%}{%- assign gmax = v -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
-<figure class="bench bench--grouped-bars">
+<figure class="bench bench--grouped-bars{% if include.palette %} bench--palette-{{ include.palette }}{% endif %}">
   <figcaption class="bench-head">
     {%- if include.title %}<span class="bench-title">{{ include.title }}</span>{% endif -%}
     {%- if include.subtitle %}<span class="bench-sub">{{ include.subtitle }}</span>{% endif -%}
