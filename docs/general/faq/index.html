@@ -1234,7 +1234,7 @@
 <h2 id="does-this-mean-i-can-only-run-applications-that-are-inside-the-rootfs">Does this mean I can only run applications that are inside the rootfs?</h2>
 <p>Yes, or ones in $HOME if <code>FELIX86_MOUNT_HOME</code> is enabled, which it is by default.</p>
 <h2 id="how-can-i-change-my-rootfs">How can I change my rootfs?</h2>
-<p>As with most configurations, there&rsquo;s two options:</p>
+<p>As with most configurations, there are two options:</p>
 <ul>
 <li>Set the <code>rootfs</code> option in the config file<ul>
 <li>Can be done using <code>sudo felix86 --set-config general.rootfs=/path/to/rootfs</code></li>
@@ -1246,7 +1246,32 @@
 <p>If we don&rsquo;t use a rootfs and passthrough all the filesystem syscalls, then <code>chroot</code> and <code>pivot_root</code> syscalls would hide the path of the emulator. This means that if from inside a chrooted environment <code>execve</code> is called, the emulator won&rsquo;t be found. <code>binfmt_misc</code> fixes this with the <code>F</code> flag, however in the case of felix86, unless if we statically link, we won&rsquo;t be able to load the shared libraries. Even if we statically link, we won&rsquo;t be able to load host dynamic libraries for thunking.</p>
 <p>While applications that <code>chroot</code>/<code>pivot_root</code> are rare, <code>bwrap</code> which is used by Steam is one of them, and we want to support it by default.</p>
 <p>Additionally, we think that isolation of the x86 and RISC-V environments is neat, especially features such as being able to update your x86 rootfs via <code>apt</code> or similar, without risk of changing stuff in your host system. Without a rootfs, this is harder to do as you need to ensure the x86 binaries get installed in a different directory to not mess with your host binaries.</p>
-<p>There&rsquo;s ways to use felix86 <a href="../../users/no-rootfs/">without a rootfs</a>.</p>
+<p>There are ways to use felix86 <a href="../../users/no-rootfs/">without a rootfs</a>.</p>
+<h1 id="why-do-you-use-an-installer-script-instead-of-flatpak-appimages-apt-pacman-etc">Why do you use an installer script instead of Flatpak, AppImages, <code>apt</code>, <code>pacman</code>, etc.</h1>
+<p>TLDR: AppImage/Flatpak is likely forever off-the-table. Package managers are best fit to third-party maintainers.</p>
+<p>Reasons:</p>
+<ul>
+<li>AppImages run setuid executables like <code>fusermount3</code>. Some guest programs may do stuff like set <code>PR_SET_NO_NEW_PRIVS</code> which would make the AppImage itself fail to load. We already install our own glibc fork and there are few libraries we depend on, so other benefits of AppImages are minimal. Also there are startup time concerns</li>
+<li>Flatpak doesn&rsquo;t allow for registering binfmt_misc interpreters, the sandboxing gets in the way of felix86 and thunking</li>
+<li>Flathub <a href="https://github.com/flathub/flathub/issues/4378">doesn&rsquo;t build for RISC-V</a></li>
+<li><code>apt</code> without PPAs needs an Ubuntu developer to sponsor and maintain the package, PPAs themselves are way clunkier than just <code>apt install felix86</code> so we don&rsquo;t like them<ul>
+<li>If an Ubuntu developer is willing to maintain felix86, we&rsquo;d be more than happy to help. There hasn&rsquo;t been one thus far, and we need a way to vendor felix86, so install scripts are an easy solution to provide felix86 to a variety of distros and speed-up our progress</li>
+</ul>
+</li>
+<li>Arch has no official RISC-V support</li>
+<li>Uploading multiple 3+ GiB rootfs tarballs to repositories would probably not be well received</li>
+<li>Maintaining a bunch of packages in the 400 different Linux repos is quite annoying</li>
+<li>There are many ways of vendoring felix86. For example, it can be installed with a SquashFS rootfs that gets mounted at boot time. These are decisions best fit to distro maintainers</li>
+</ul>
+<p>Additionally, we care a lot about our script&rsquo;s security practices:
+- Builds are <a href="https://github.com/OFFTKP/felix86/blob/4cde5beb0e72a58f092ab567efeaba520d1b8e54/.github/workflows/build.yml#L256-L273">signed in the felix86 CI</a>. The installer checks that the builds are signed with keys hardcoded in the script
+- The installer separately <a href="https://github.com/felix86-emu/install/blob/e06493090144a555f8d6a2c6d1cff63667d701af/index.html#L217-L229">cross-checks that the builds provided by the installer script are built by the GitHub CI</a>
+- We hash other things downloaded from the felix86 CDN, such as the rootfs tarballs, with hashes hosted on GitHub CDN</p>
+<p>Installer scripts are a widely used practice by many big companies, such as <a href="https://cloud.google.com/sdk/docs/downloads-interactive">Google</a>, <a href="https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-install-script">Microsoft</a> or <a href="https://x.com/finkd/status/2094500475710099945">Meta</a>.</p>
+<p>You can read our script before running it:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://install.felix86.com<span class="w"> </span><span class="p">|</span><span class="w"> </span>less
+</span></code></pre></div>
+and it is hosted from the <a href="https://github.com/felix86-emu/install">felix86-emu/install</a> repository.</p>
 <h1 id="why-does-the-installer-script-install-a-custom-glibc-fork">Why does the installer script install a custom glibc fork?</h1>
 <p>For some libraries, felix86 will call the host version of a guest function. This improves performance and was a feature for a long time. An issue with this is that these host libraries almost always rely on libc. When a library calls into a libc function, for example <code>malloc</code>, that function assumes a valid TLS is present at the architecture&rsquo;s thread pointer. This means that we can&rsquo;t <strong>not</strong> use libc, and since most distros rely on glibc, we use glibc.</p>
 <p>But what happens when a process is cloned with the <code>CLONE_VM</code> flag? On the guest side, the guest will prepare a new TLS and pass it to the clone arguments. But the host now needs to run the equivalent clone syscall. Problem is, the host hasn&rsquo;t prepared a TLS, or a stack. There is no function like <code>allocateStackAndTLS</code> in glibc, so we&rsquo;d have to create the TLS ourselves from within felix86. However, the TLS details are internal to libc and would require us looking into the internal implementation and rewriting it. If the internal structs, which weren&rsquo;t meant to be recreated from outside, were to add or remove members, our implementation would suddenly become incompatible with those versions of glibc. In regular programs, the TLS is either created on initialization code or during <code>pthread_create</code>.</p>
