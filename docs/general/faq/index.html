@@ -1263,10 +1263,12 @@
 <li>Maintaining a bunch of packages in the 400 different Linux repos is quite annoying</li>
 <li>There are many ways of vendoring felix86. For example, it can be installed with a SquashFS rootfs that gets mounted at boot time. These are decisions best fit to distro maintainers</li>
 </ul>
-<p>Additionally, we care a lot about our script&rsquo;s security practices:
-- Builds are <a href="https://github.com/OFFTKP/felix86/blob/4cde5beb0e72a58f092ab567efeaba520d1b8e54/.github/workflows/build.yml#L256-L273">signed in the felix86 CI</a>. The installer checks that the builds are signed with keys hardcoded in the script
-- The installer separately <a href="https://github.com/felix86-emu/install/blob/e06493090144a555f8d6a2c6d1cff63667d701af/index.html#L217-L229">cross-checks that the builds provided by the installer script are built by the GitHub CI</a>
-- We hash other things downloaded from the felix86 CDN, such as the rootfs tarballs, with hashes hosted on GitHub CDN</p>
+<p>Additionally, we care a lot about our script&rsquo;s security practices:</p>
+<ul>
+<li>Builds are <a href="https://github.com/OFFTKP/felix86/blob/4cde5beb0e72a58f092ab567efeaba520d1b8e54/.github/workflows/build.yml#L256-L273">signed in the felix86 CI</a>. The installer checks that the builds are signed with keys hardcoded in the script</li>
+<li>The installer separately <a href="https://github.com/felix86-emu/install/blob/e06493090144a555f8d6a2c6d1cff63667d701af/index.html#L217-L229">cross-checks that the builds provided by the installer script are built by the GitHub CI</a></li>
+<li>We hash other things downloaded from the felix86 CDN, such as the rootfs tarballs, with hashes hosted on GitHub CDN</li>
+</ul>
 <p>Installer scripts are a widely used practice by many big companies, such as <a href="https://cloud.google.com/sdk/docs/downloads-interactive">Google</a>, <a href="https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-install-script">Microsoft</a> or <a href="https://x.com/finkd/status/2094500475710099945">Meta</a>.</p>
 <p>You can read our script before running it:
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://install.felix86.com<span class="w"> </span><span class="p">|</span><span class="w"> </span>less
