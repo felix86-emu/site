@@ -185,6 +185,134 @@ builds:
           cmd: "make -C src/zstd-v1.5.7/programs clean\nmake -C src/zstd-v1.5.7/programs zstd -j22 CC=toolchains/x86_64/bin/x86_64-buildroot-linux-gnu-gcc 'CFLAGS=-O2 -static -fno-strict-aliasing -pipe -march=x86-64-v3 -mtune=generic -DZSTD_NO_INTRINSICS' LDFLAGS=-static HAVE_ZLIB=0 HAVE_LZMA=0 HAVE_LZ4=0 HAVE_THREAD=0 ZSTD_NO_ASM=1"
         - arch: "riscv64"
           cmd: "make -C src/zstd-v1.5.7/programs clean\nmake -C src/zstd-v1.5.7/programs zstd -j22 CC=toolchains/riscv64/bin/riscv64-buildroot-linux-gnu-gcc 'CFLAGS=-O2 -static -fno-strict-aliasing -pipe -march=rv64gcv_zba_zbb_zbs_zicond -mabi=lp64d -DZSTD_NO_INTRINSICS' LDFLAGS=-static HAVE_ZLIB=0 HAVE_LZMA=0 HAVE_LZ4=0 HAVE_THREAD=0 ZSTD_NO_ASM=1"
+cpu2608:
+  labels: ["felix86 26.08"]
+  native_label: "Native"
+  items:
+    - name: 7-Zip compression
+      unit: MIPS
+      version: "26.02"
+      values: [1331]
+      native: 3062
+    - name: 7-Zip decompression
+      unit: MIPS
+      version: "26.02"
+      values: [1012]
+      native: 3117
+    - name: Coremark
+      unit: iter/s
+      version: "v1.01"
+      values: [4017]
+      native: 15017
+    - name: Dhrystone 2.1
+      unit: DMIPS
+      version: "2.1"
+      values: [2215]
+      native: 6722
+    - name: OpenSSL SHA-256
+      unit: MB/s
+      version: "4.0.1"
+      values: [48.1]
+      native: 169.8
+    - name: OpenSSL AES-256-GCM
+      unit: MB/s
+      version: "4.0.1"
+      values: [17.6]
+      native: 73.8
+    - name: OpenSSL RSA-2048
+      unit: sign/s
+      version: "4.0.1"
+      values: [47.7]
+      native: 171.3
+    - name: SQLite speedtest1
+      unit: runs/min
+      version: "3.53.4"
+      values: [1.632]
+      native: 5.939
+    - name: Stockfish
+      unit: knodes/s
+      version: "sf_18"
+      values: [37.0]
+      native: 95.1
+    - name: x264 encode
+      unit: fps
+      version: "b35605ac"
+      values: [2.55]
+      native: 8.87
+    - name: zstd -3 compression
+      unit: MB/s
+      version: "v1.5.7"
+      values: [75.9]
+      native: 176.7
+    - name: zstd -3 decompression
+      unit: MB/s
+      version: "v1.5.7"
+      values: [200.1]
+      native: 556.8
+cpu2610:
+  labels: ["felix86 26.10"]
+  native_label: "Native"
+  items:
+    - name: 7-Zip compression
+      unit: MIPS
+      version: "26.02"
+      values: [1767]
+      native: 3062
+    - name: 7-Zip decompression
+      unit: MIPS
+      version: "26.02"
+      values: [1620]
+      native: 3117
+    - name: Coremark
+      unit: iter/s
+      version: "v1.01"
+      values: [5786]
+      native: 15017
+    - name: Dhrystone 2.1
+      unit: DMIPS
+      version: "2.1"
+      values: [3180]
+      native: 6722
+    - name: OpenSSL SHA-256
+      unit: MB/s
+      version: "4.0.1"
+      values: [61.7]
+      native: 169.8
+    - name: OpenSSL AES-256-GCM
+      unit: MB/s
+      version: "4.0.1"
+      values: [27.9]
+      native: 73.8
+    - name: OpenSSL RSA-2048
+      unit: sign/s
+      version: "4.0.1"
+      values: [78.0]
+      native: 171.3
+    - name: SQLite speedtest1
+      unit: runs/min
+      version: "3.53.4"
+      values: [1.821]
+      native: 5.939
+    - name: Stockfish
+      unit: knodes/s
+      version: "sf_18"
+      values: [42.5]
+      native: 95.1
+    - name: x264 encode
+      unit: fps
+      version: "b35605ac"
+      values: [3.70]
+      native: 8.87
+    - name: zstd -3 compression
+      unit: MB/s
+      version: "v1.5.7"
+      values: [100.3]
+      native: 176.7
+    - name: zstd -3 decompression
+      unit: MB/s
+      version: "v1.5.7"
+      values: [252.2]
+      native: 556.8
 cpu2611:
   labels: ["felix86 26.09", "felix86 26.11"]
   native_label: "Native"
@@ -317,3 +445,67 @@ builds2611:
           cmd: "make -C src/zstd-v1.5.7/programs clean\nmake -C src/zstd-v1.5.7/programs zstd -j22 CC=toolchains/x86_64/bin/x86_64-buildroot-linux-gnu-gcc 'CFLAGS=-O2 -static -fno-strict-aliasing -pipe -march=x86-64-v3 -mtune=generic -DZSTD_NO_INTRINSICS' LDFLAGS=-static HAVE_ZLIB=0 HAVE_LZMA=0 HAVE_LZ4=0 HAVE_THREAD=0 ZSTD_NO_ASM=1"
         - arch: "riscv64"
           cmd: "make -C src/zstd-v1.5.7/programs clean\nmake -C src/zstd-v1.5.7/programs zstd -j22 CC=toolchains/riscv64/bin/riscv64-buildroot-linux-gnu-gcc 'CFLAGS=-O2 -static -fno-strict-aliasing -pipe -march=rv64gcv_zba_zbb_zbs_zicond -mabi=lp64d -mtune=generic-ooo -DZSTD_NO_INTRINSICS' LDFLAGS=-static HAVE_ZLIB=0 HAVE_LZMA=0 HAVE_LZ4=0 HAVE_THREAD=0 ZSTD_NO_ASM=1"
+cpu2612:
+  labels: ["felix86 26.11", "felix86 26.12"]
+  native_label: "Native"
+  items:
+    - name: 7-Zip compression
+      unit: MIPS
+      version: "26.02"
+      values: [2047, 2268]
+      native: 3062
+    - name: 7-Zip decompression
+      unit: MIPS
+      version: "26.02"
+      values: [1887, 2306]
+      native: 3117
+    - name: Coremark
+      unit: iter/s
+      version: "v1.01"
+      values: [7880, 9750]
+      native: 15017
+    - name: Dhrystone 2.1
+      unit: DMIPS
+      version: "2.1"
+      values: [3277, 3439]
+      native: 6722
+    - name: OpenSSL SHA-256
+      unit: MB/s
+      version: "4.0.1"
+      values: [63.0, 109.4]
+      native: 169.8
+    - name: OpenSSL AES-256-GCM
+      unit: MB/s
+      version: "4.0.1"
+      values: [28.5, 37.4]
+      native: 73.8
+    - name: OpenSSL RSA-2048
+      unit: sign/s
+      version: "4.0.1"
+      values: [80.3, 90.3]
+      native: 171.3
+    - name: SQLite speedtest1
+      unit: runs/min
+      version: "3.53.4"
+      values: [2.072, 2.396]
+      native: 5.939
+    - name: Stockfish
+      unit: knodes/s
+      version: "sf_18"
+      values: [45.0, 55.2]
+      native: 95.1
+    - name: x264 encode
+      unit: fps
+      version: "b35605ac"
+      values: [4.05, 4.97]
+      native: 8.87
+    - name: zstd -3 compression
+      unit: MB/s
+      version: "v1.5.7"
+      values: [123.2, 134.3]
+      native: 176.7
+    - name: zstd -3 decompression
+      unit: MB/s
+      version: "v1.5.7"
+      values: [351.7, 370.5]
+      native: 556.8

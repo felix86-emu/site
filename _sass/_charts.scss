@@ -26,6 +26,11 @@
   --bench-s2: #cb4b16;
 }
 
+.bench--palette-blue {
+  --bench-s1: #a9c6ec;
+  --bench-s2: #2f6db5;
+}
+
 .bench-head {
   display: block;
   margin-bottom: 12px;
@@ -411,4 +416,21 @@
 
 .bench-builds .bench-cmd {
   width: 68%;
+}
+
+.bench-lkey {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  flex: 0 0 auto;
+}
+
+.bench-lkey--main { background: var(--bench-s2); }
+.bench-lkey--band { height: 10px; border-radius: 0; background: color-mix(in srgb, var(--bench-s2) 12%, transparent); }
+
+.bench-lcanvas {
+  position: relative;
+  width: 100%;
+  height: 300px;
 }
