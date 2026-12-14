@@ -363,6 +363,51 @@ permalink: /compat/
   <div id="all-games" style="display: none">
 <div class="game-card" data-category="working">
   <div class="game-image-container">
+    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/206.jpg" alt="Call of Duty (2003)" class="game-image">
+  </div>
+  <div class="game-info">
+    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/206">Call of Duty (2003)</a></h3>
+    <span class="status green">Working</span>
+  </div>
+</div>
+<div class="game-card" data-category="working">
+  <div class="game-image-container">
+    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/205.jpg" alt="SENRAN KAGURA Peach Beach Splash" class="game-image">
+  </div>
+  <div class="game-info">
+    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/205">SENRAN KAGURA Peach Beach Splash</a></h3>
+    <span class="status green">Working</span>
+  </div>
+</div>
+<div class="game-card" data-category="working">
+  <div class="game-image-container">
+    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/204.jpg" alt="Halls of Torment" class="game-image">
+  </div>
+  <div class="game-info">
+    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/204">Halls of Torment</a></h3>
+    <span class="status green">Working</span>
+  </div>
+</div>
+<div class="game-card" data-category="working">
+  <div class="game-image-container">
+    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/203.jpg" alt="Vampire Survivors" class="game-image">
+  </div>
+  <div class="game-info">
+    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/203">Vampire Survivors</a></h3>
+    <span class="status green">Working</span>
+  </div>
+</div>
+<div class="game-card" data-category="working">
+  <div class="game-image-container">
+    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/202.jpg" alt="Banana" class="game-image">
+  </div>
+  <div class="game-info">
+    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/202">Banana</a></h3>
+    <span class="status green">Working</span>
+  </div>
+</div>
+<div class="game-card" data-category="working">
+  <div class="game-image-container">
     <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/201.jpg" alt="Drunken Goddess Reflux" class="game-image">
   </div>
   <div class="game-info">
@@ -1542,10 +1587,10 @@ permalink: /compat/
 </div>
 <div class="game-card" data-category="working">
   <div class="game-image-container">
-    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/67.jpg" alt="MiSide (Demo)" class="game-image">
+    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/67.jpg" alt="MiSide" class="game-image">
   </div>
   <div class="game-info">
-    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/67">MiSide (Demo)</a></h3>
+    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/67">MiSide</a></h3>
     <span class="status green">Working</span>
   </div>
 </div>
@@ -1684,13 +1729,13 @@ permalink: /compat/
     <span class="status green">Working</span>
   </div>
 </div>
-<div class="game-card" data-category="partial">
+<div class="game-card" data-category="working">
   <div class="game-image-container">
-    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/51.jpg" alt="Deltarune Demo" class="game-image">
+    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/51.jpg" alt="Deltarune" class="game-image">
   </div>
   <div class="game-info">
-    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/51">Deltarune Demo</a></h3>
-    <span class="status yellow">Partially Working</span>
+    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/51">Deltarune</a></h3>
+    <span class="status green">Working</span>
   </div>
 </div>
 <div class="game-card" data-category="working">
