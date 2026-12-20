@@ -8,22 +8,28 @@
 {%- if lbl == include.headline -%}{%- assign hidx = forloop.index0 -%}{%- endif -%}
 {%- endfor -%}
 {%- assign rows = g.items.size | plus: 1 -%}
+{%- assign single = false -%}
+{%- if include.compare == false -%}{%- assign single = true -%}{%- endif -%}
+{%- assign rowh = 40 -%}
+{%- if single -%}{%- assign rowh = 30 -%}{%- endif -%}
 {%- unless bench_chartjs_loaded -%}
 <script src="{{ site.baseurl }}/js/chart-4.6.2.umd.min.js"></script>
 {%- assign bench_chartjs_loaded = true -%}
 {%- endunless %}
-<figure class="bench bench--bars{% if include.palette %} bench--palette-{{ include.palette }}{% endif %}" data-bidx="{{ bidx }}" data-hidx="{{ hidx }}" data-compare="{{ compare_word }}">
+<figure class="bench bench--bars{% if include.palette %} bench--palette-{{ include.palette }}{% endif %}" data-bidx="{{ bidx }}" data-hidx="{{ hidx }}" data-compare="{{ compare_word }}" data-single="{{ single }}">
   <figcaption class="bench-head">
     {%- if include.title %}<span class="bench-title">{{ include.title }}</span>{% endif -%}
     {%- if include.subtitle %}<span class="bench-sub">{{ include.subtitle }}</span>{% endif -%}
   </figcaption>
   <div class="bench-legend">
+    {%- unless single %}
     <span class="bench-legend-item"><span class="bench-key bench-key--s1"></span>{{ g.labels[bidx] }}</span>
+    {%- endunless %}
     <span class="bench-legend-item"><span class="bench-key bench-key--s2"></span>{{ g.labels[hidx] }}</span>
   </div>
-  <div class="bench-lcanvas" style="height: {{ rows | times: 40 | plus: 52 }}px"><canvas role="img"></canvas></div>
+  <div class="bench-lcanvas" style="height: {{ rows | times: rowh | plus: 52 }}px"><canvas role="img"></canvas></div>
   <noscript><p class="bench-sub">This chart needs JavaScript.</p></noscript>
-  {% include bench/table.html group=g bidx=bidx hidx=hidx compare_word=compare_word %}
+  {% include bench/table.html group=g bidx=bidx hidx=hidx compare_word=compare_word single=single hide_change=single %}
   <script type="application/json">{{ g | jsonify }}</script>
   <script>
     (function () {
@@ -31,6 +37,8 @@
       if (!window.Chart) return;
       var g = JSON.parse(fig.querySelector('script[type="application/json"]').textContent);
       var bi = +fig.dataset.bidx, hi = +fig.dataset.hidx, word = fig.dataset.compare;
+      var single = fig.dataset.single === "true";
+      var headDs = single ? 0 : 1;
       var baseLabel = g.labels[bi], headLabel = g.labels[hi];
       var baseShort = baseLabel.replace(/^felix86 /, "");
       var nativeLabel = g.native_label || "Native";
@@ -38,17 +46,17 @@
       var rows = g.items.map(function (it) {
         return {
           name: it.name, unit: it.unit, native: it.native,
-          base: it.values[bi], head: it.values[hi],
-          basePct: pctOf(it.values[bi], it.native), headPct: pctOf(it.values[hi], it.native)
+          base: single ? null : it.values[bi], head: it.values[hi],
+          basePct: single ? null : pctOf(it.values[bi], it.native), headPct: pctOf(it.values[hi], it.native)
         };
       });
-      var full = rows.filter(function (r) { return r.basePct != null && r.headPct != null; });
+      var full = rows.filter(function (r) { return r.headPct != null && (single || r.basePct != null); });
       var geo = function (key) {
         var s = 0;
         full.forEach(function (r) { s += Math.log(r[key]); });
         return Math.exp(s / full.length);
       };
-      var mean = full.length ? { name: "Geometric mean", basePct: geo("basePct"), headPct: geo("headPct"), isMean: true } : null;
+      var mean = full.length ? { name: "Geometric mean", basePct: single ? null : geo("basePct"), headPct: geo("headPct"), isMean: true } : null;
       if (mean) rows.push(mean);
       rows.forEach(function (r) {
         r.gain = r.basePct != null && r.headPct != null ? (r.headPct - r.basePct) * 100 / r.basePct : null;
@@ -67,8 +75,10 @@
         var tbody = fig.querySelector(".bench-table tbody");
         var tr = document.createElement("tr");
         var cells = '<th scope="row"><b>Geometric mean</b></th>';
-        for (var k = 0; k < g.labels.length + 3; k++) cells += "<td></td>";
-        cells += "<td><b>" + signed(mean.gain) + "</b></td><td><b>" + pct0(mean.basePct) + " &rarr; " + pct0(mean.headPct) + "</b></td>";
+        for (var k = 0; k < (single ? 1 : g.labels.length) + 3; k++) cells += "<td></td>";
+        cells += single
+          ? "<td><b>" + pct0(mean.headPct) + "</b></td>"
+          : "<td><b>" + signed(mean.gain) + "</b></td><td><b>" + pct0(mean.basePct) + " &rarr; " + pct0(mean.headPct) + "</b></td>";
         tr.innerHTML = cells;
         tbody.appendChild(tr);
       }
@@ -85,8 +95,8 @@
       var xmax = Math.max(100, Math.ceil(top / 25) * 25);
 
       var canvas = fig.querySelector("canvas");
-      canvas.setAttribute("aria-label", "Benchmarks as percent of native speed, " + headLabel + " compared with " + baseLabel +
-        (mean ? ". Geometric mean " + pct1(mean.headPct) + ", " + signed(mean.gain) + " " + word + " " + baseShort : "") + ". " +
+      canvas.setAttribute("aria-label", "Benchmarks as percent of native speed, " + headLabel + (single ? "" : " compared with " + baseLabel) +
+        (mean ? ". Geometric mean " + pct1(mean.headPct) + (single ? "" : ", " + signed(mean.gain) + " " + word + " " + baseShort) : "") + ". " +
         rows.filter(function (r) { return !r.isMean && r.headPct != null; })
           .map(function (r) { return r.name + " " + pct0(r.headPct); }).join(", "));
 
@@ -106,7 +116,7 @@
           var ctx = chart.ctx, area = chart.chartArea, ys = chart.scales.y;
           var act = chart.getActiveElements();
           var active = act.length ? act[0].index : -1;
-          var showGain = !narrow(chart);
+          var showGain = !single && !narrow(chart);
           ctx.save();
           ctx.textBaseline = "middle";
           if (meanIdx > 0) {
@@ -124,7 +134,7 @@
             ctx.textAlign = "right";
             ctx.fillText(word + " " + baseShort, chart.width - 2, area.top - 10);
           }
-          chart.getDatasetMeta(1).data.forEach(function (el, i) {
+          chart.getDatasetMeta(headDs).data.forEach(function (el, i) {
             var r = rows[i];
             if (r.headPct == null) return;
             var text = pct0(r.headPct);
@@ -153,7 +163,7 @@
           datasets: [
             { label: baseLabel, data: rows.map(function (r) { return r.basePct; }), backgroundColor: s1, hoverBackgroundColor: s1 },
             { label: headLabel, data: rows.map(function (r) { return r.headPct; }), backgroundColor: s2, hoverBackgroundColor: s2 }
-          ]
+          ].slice(single ? 1 : 0)
         },
         plugins: [overlay],
         options: {
@@ -161,7 +171,7 @@
           responsive: true,
           maintainAspectRatio: false,
           animation: false,
-          layout: { padding: function (ctx) { return { top: 20, right: narrow(ctx.chart) ? 38 : 92 }; } },
+          layout: { padding: function (ctx) { return { top: single ? 8 : 20, right: single || narrow(ctx.chart) ? 38 : 92 }; } },
           interaction: { mode: "index", axis: "y", intersect: false },
           datasets: { bar: { categoryPercentage: 0.7, barPercentage: 0.9, borderWidth: 0 } },
           scales: {
@@ -207,13 +217,13 @@
                 title: function (items) { return rows[items[0].dataIndex].name; },
                 label: function (item) {
                   var r = rows[item.dataIndex];
-                  var raw = item.datasetIndex === 0 ? r.base : r.head;
+                  var raw = item.datasetIndex === headDs ? r.head : r.base;
                   if (item.raw == null) return item.dataset.label + ": no result";
                   if (r.isMean) return item.dataset.label + ": " + pct1(item.raw) + " of native";
                   return item.dataset.label + ": " + num(raw) + " " + r.unit + " · " + pct1(item.raw);
                 },
                 labelColor: function (item) {
-                  var col = item.datasetIndex === 0 ? s1 : s2;
+                  var col = item.datasetIndex === headDs ? s2 : s1;
                   return { borderColor: col, backgroundColor: col, borderWidth: 0 };
                 },
                 footer: function (items) {

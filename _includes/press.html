@@ -1,0 +1,83 @@
+<style>
+  .press-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 24px;
+    margin: 24px 0 0 0;
+  }
+
+  @media (max-width: 720px) {
+    .press-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+
+  .press-card {
+    display: block;
+    color: #1a1a1a;
+    text-decoration: none;
+  }
+
+  .press-card:hover,
+  .press-card:focus-visible {
+    text-decoration: none;
+  }
+
+  .press-card:hover .press-title,
+  .press-card:focus-visible .press-title {
+    text-decoration: underline;
+  }
+
+  .press-card:hover .press-image,
+  .press-card:focus-visible .press-image {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  }
+
+  .press-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #eef3f8;
+    transition: box-shadow 0.15s ease;
+  }
+
+  .press-text {
+    display: block;
+    padding: 10px 2px 0 2px;
+  }
+
+  .press-site {
+    display: block;
+    margin-bottom: 6px;
+    color: #897171;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .press-title {
+    display: block;
+    color: #1a1a1a;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+</style>
+<div class="press-grid">
+  {% for article in site.data.press %}
+  <a class="press-card" href="{{ article.url }}" target="_blank" rel="noopener">
+    {%- if article.image %}
+    <img class="press-image" src="{{ site.baseurl }}{{ article.image }}" alt="" loading="lazy" width="640" height="360" />
+    {%- endif %}
+    <span class="press-text">
+      <span class="press-site">{{ article.site | escape }}</span>
+      <span class="press-title">{{ article.title | escape }}</span>
+    </span>
+  </a>
+  {% endfor %}
+</div>

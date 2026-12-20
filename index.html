@@ -129,9 +129,12 @@ gallery:
     }
   }
 
-  .hero-demo {
+  .hero-media {
     flex: 1 1 0;
     min-width: 0;
+  }
+
+  .hero-demo {
     background: #656565;
     border-radius: 12px;
     padding: 14px;
@@ -372,6 +375,84 @@ gallery:
     margin: 0;
   }
 
+  .videos {
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 56px 0 8px 0;
+    box-sizing: border-box;
+  }
+
+  .videos-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    box-sizing: border-box;
+  }
+
+  .videos h2 {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: #1a1a1a;
+    text-align: center;
+  }
+
+  .press {
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    background: #eef3f8;
+    border-top: 2px solid #d0d7de;
+    border-bottom: 2px solid #d0d7de;
+    padding: 48px 0;
+    box-sizing: border-box;
+  }
+
+  .press-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    box-sizing: border-box;
+  }
+
+  .press h2 {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+    color: #1a1a1a;
+    text-align: center;
+  }
+
+  @media (max-width: 720px) {
+    .press {
+      padding: 28px 0;
+    }
+
+    .press-inner {
+      padding: 0 16px;
+    }
+  }
+
+  .videos .video-grid {
+    gap: 28px 24px;
+    margin: 24px 0 0 0;
+  }
+
+  .videos .video-card figcaption {
+    font-size: 16px;
+  }
+
+  @media (max-width: 720px) {
+    .videos {
+      padding: 32px 0 0 0;
+    }
+
+    .videos-inner {
+      padding: 0 16px;
+    }
+  }
+
   @media (max-width: 720px) {
     .features {
       padding: 32px 0;
@@ -403,6 +484,7 @@ gallery:
       </div>
       <a class="hero-learn-more" href="{{ site.baseurl }}/docs">Read the documentation <span class="arrow">↵</span></a>
     </div>
+    <div class="hero-media">
     <div class="hero-demo">
       <div id="gallery" class="gallery" role="region" aria-roledescription="carousel"
         aria-label="Games running on felix86">
@@ -427,6 +509,9 @@ gallery:
           <i class="fa fa-step-forward" aria-hidden="true"></i>
         </button>
       </div>
+    </div>
+    <a class="hero-learn-more" href="{{ site.baseurl }}/compat">Check out the compatibility list <span
+        class="arrow">↵</span></a>
     </div>
   </div>
 </div>
@@ -460,6 +545,20 @@ gallery:
       <p>Validated against a wide range of Linux programs and games. Every instruction is extensively tested for
         correctness.</p>
     </div>
+  </div>
+</section>
+
+<section class="press">
+  <div class="press-inner">
+    <h2>Press</h2>
+    {% include press.html %}
+  </div>
+</section>
+
+<section class="videos">
+  <div class="videos-inner">
+    <h2>Videos</h2>
+    {% include videos.html %}
   </div>
 </section>
 

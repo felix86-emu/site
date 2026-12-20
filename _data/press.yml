@@ -1,0 +1,24 @@
+- site: Tom's Hardware
+  title: Steam gaming finally comes to RISC-V — AAA titles like The Witcher 3 and Crysis now playable thanks to revamped emulation tool
+  url: https://www.tomshardware.com/pc-components/cpus/steam-comes-to-risc-v-thanks-to-emulation-aaa-titles-like-the-witcher-3-and-crysis-already-playable
+  image: /images/press/toms-hardware.webp
+- site: CNX Software
+  title: Felix86 is an x86-64 emulator for RISC-V hardware
+  url: https://www.cnx-software.com/2025/05/02/felix86-x86-64-emulator-risc-v-hardware/
+  image: /images/press/cnx-software.webp
+- site: GamingOnLinux
+  title: felix86 emulator for Linux for x86 and x86-64 apps on RISC-V can now run Steam and major games
+  url: https://www.gamingonlinux.com/2025/07/felix86-emulator-for-linux-for-x86-and-x86-64-apps-on-risc-v-can-now-run-steam-and-major-games/
+  image: /images/press/gamingonlinux.webp
+- site: Notebookcheck
+  title: "felix86: New emulator that can run Steam and AAA titles on RISC-V processors"
+  url: https://www.notebookcheck.net/felix86-New-emulator-that-can-run-Steam-and-AAA-titles-on-RISC-V-processors.1061812.0.html
+  image: /images/press/notebookcheck.webp
+- site: TechSpot
+  title: Steam and AAA games now run on RISC-V thanks to emulator breakthrough
+  url: https://www.techspot.com/news/108736-steam-aaa-games-now-run-risc-v-thanks.html
+  image: /images/press/techspot.webp
+- site: OSnews
+  title: Run x86-64 games on RISC-V with felix86
+  url: https://www.osnews.com/story/142259/run-x86-64-games-on-risc-v-with-felix86/
+  image: /images/press/osnews.webp
