@@ -1,0 +1,234 @@
+{%- assign g = site.data.benchmarks[include.set] -%}
+{%- if g.items and g.items != empty -%}
+{%- assign compare_word = include.compare_word | default: "since" -%}
+{%- assign bidx = 0 -%}
+{%- assign hidx = g.labels.size | minus: 1 -%}
+{%- for lbl in g.labels -%}
+{%- if lbl == include.baseline -%}{%- assign bidx = forloop.index0 -%}{%- endif -%}
+{%- if lbl == include.headline -%}{%- assign hidx = forloop.index0 -%}{%- endif -%}
+{%- endfor -%}
+{%- assign rows = g.items.size | plus: 1 -%}
+{%- unless bench_chartjs_loaded -%}
+<script src="{{ site.baseurl }}/js/chart-4.6.2.umd.min.js"></script>
+{%- assign bench_chartjs_loaded = true -%}
+{%- endunless %}
+<figure class="bench bench--bars{% if include.palette %} bench--palette-{{ include.palette }}{% endif %}" data-bidx="{{ bidx }}" data-hidx="{{ hidx }}" data-compare="{{ compare_word }}">
+  <figcaption class="bench-head">
+    {%- if include.title %}<span class="bench-title">{{ include.title }}</span>{% endif -%}
+    {%- if include.subtitle %}<span class="bench-sub">{{ include.subtitle }}</span>{% endif -%}
+  </figcaption>
+  <div class="bench-legend">
+    <span class="bench-legend-item"><span class="bench-key bench-key--s1"></span>{{ g.labels[bidx] }}</span>
+    <span class="bench-legend-item"><span class="bench-key bench-key--s2"></span>{{ g.labels[hidx] }}</span>
+  </div>
+  <div class="bench-lcanvas" style="height: {{ rows | times: 40 | plus: 52 }}px"><canvas role="img"></canvas></div>
+  <noscript><p class="bench-sub">This chart needs JavaScript.</p></noscript>
+  {% include bench/table.html group=g bidx=bidx hidx=hidx compare_word=compare_word %}
+  <script type="application/json">{{ g | jsonify }}</script>
+  <script>
+    (function () {
+      var fig = document.currentScript.closest("figure");
+      if (!window.Chart) return;
+      var g = JSON.parse(fig.querySelector('script[type="application/json"]').textContent);
+      var bi = +fig.dataset.bidx, hi = +fig.dataset.hidx, word = fig.dataset.compare;
+      var baseLabel = g.labels[bi], headLabel = g.labels[hi];
+      var baseShort = baseLabel.replace(/^felix86 /, "");
+      var nativeLabel = g.native_label || "Native";
+      var pctOf = function (v, n) { return v != null && n ? v * 100 / n : null; };
+      var rows = g.items.map(function (it) {
+        return {
+          name: it.name, unit: it.unit, native: it.native,
+          base: it.values[bi], head: it.values[hi],
+          basePct: pctOf(it.values[bi], it.native), headPct: pctOf(it.values[hi], it.native)
+        };
+      });
+      var full = rows.filter(function (r) { return r.basePct != null && r.headPct != null; });
+      var geo = function (key) {
+        var s = 0;
+        full.forEach(function (r) { s += Math.log(r[key]); });
+        return Math.exp(s / full.length);
+      };
+      var mean = full.length ? { name: "Geometric mean", basePct: geo("basePct"), headPct: geo("headPct"), isMean: true } : null;
+      if (mean) rows.push(mean);
+      rows.forEach(function (r) {
+        r.gain = r.basePct != null && r.headPct != null ? (r.headPct - r.basePct) * 100 / r.basePct : null;
+      });
+      var meanIdx = mean ? rows.length - 1 : -1;
+
+      var num = function (v) {
+        if (v >= 1000) return Math.round(v).toLocaleString("en-US");
+        return (Math.round(v * 10) / 10).toString();
+      };
+      var pct0 = function (v) { return Math.round(v) + "%"; };
+      var pct1 = function (v) { return v.toFixed(1) + "%"; };
+      var signed = function (v) { return (v >= 0 ? "+" : "") + v.toFixed(1) + "%"; };
+
+      if (mean) {
+        var tbody = fig.querySelector(".bench-table tbody");
+        var tr = document.createElement("tr");
+        var cells = '<th scope="row"><b>Geometric mean</b></th>';
+        for (var k = 0; k < g.labels.length + 3; k++) cells += "<td></td>";
+        cells += "<td><b>" + signed(mean.gain) + "</b></td><td><b>" + pct0(mean.basePct) + " &rarr; " + pct0(mean.headPct) + "</b></td>";
+        tr.innerHTML = cells;
+        tbody.appendChild(tr);
+      }
+
+      var css = getComputedStyle(fig);
+      var c = function (n) { return css.getPropertyValue(n).trim(); };
+      var s1 = c("--bench-s1"), s2 = c("--bench-s2"), grid = c("--bench-grid"), hover = c("--bench-rowhover");
+      var muted = c("--bench-muted"), ink = c("--bench-ink"), ink2 = c("--bench-ink-2");
+      var font = css.fontFamily;
+      var narrow = function (chart) { return chart.width < 480; };
+
+      var top = 0;
+      rows.forEach(function (r) { top = Math.max(top, r.basePct || 0, r.headPct || 0); });
+      var xmax = Math.max(100, Math.ceil(top / 25) * 25);
+
+      var canvas = fig.querySelector("canvas");
+      canvas.setAttribute("aria-label", "Benchmarks as percent of native speed, " + headLabel + " compared with " + baseLabel +
+        (mean ? ". Geometric mean " + pct1(mean.headPct) + ", " + signed(mean.gain) + " " + word + " " + baseShort : "") + ". " +
+        rows.filter(function (r) { return !r.isMean && r.headPct != null; })
+          .map(function (r) { return r.name + " " + pct0(r.headPct); }).join(", "));
+
+      var overlay = {
+        id: "benchBarsOverlay",
+        beforeDraw: function (chart) {
+          var act = chart.getActiveElements();
+          if (!act.length) return;
+          var ys = chart.scales.y, h = ys.height / rows.length;
+          var ctx = chart.ctx;
+          ctx.save();
+          ctx.fillStyle = hover;
+          ctx.fillRect(0, ys.getPixelForValue(act[0].index) - h / 2, chart.width, h);
+          ctx.restore();
+        },
+        afterDatasetsDraw: function (chart) {
+          var ctx = chart.ctx, area = chart.chartArea, ys = chart.scales.y;
+          var act = chart.getActiveElements();
+          var active = act.length ? act[0].index : -1;
+          var showGain = !narrow(chart);
+          ctx.save();
+          ctx.textBaseline = "middle";
+          if (meanIdx > 0) {
+            var sy = Math.round((ys.getPixelForValue(meanIdx - 1) + ys.getPixelForValue(meanIdx)) / 2) + 0.5;
+            ctx.strokeStyle = ink2;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, sy);
+            ctx.lineTo(chart.width, sy);
+            ctx.stroke();
+          }
+          if (showGain) {
+            ctx.font = "11px " + font;
+            ctx.fillStyle = muted;
+            ctx.textAlign = "right";
+            ctx.fillText(word + " " + baseShort, chart.width - 2, area.top - 10);
+          }
+          chart.getDatasetMeta(1).data.forEach(function (el, i) {
+            var r = rows[i];
+            if (r.headPct == null) return;
+            var text = pct0(r.headPct);
+            ctx.font = "700 11px " + font;
+            ctx.textAlign = "left";
+            var w = ctx.measureText(text).width;
+            ctx.fillStyle = i === active ? hover : "#fff";
+            ctx.fillRect(el.x + 3, el.y - 7, w + 6, 14);
+            ctx.fillStyle = ink;
+            ctx.fillText(text, el.x + 6, el.y);
+            if (showGain && r.gain != null) {
+              ctx.font = (r.isMean ? "700 " : "") + "11px " + font;
+              ctx.fillStyle = r.isMean ? ink : ink2;
+              ctx.textAlign = "right";
+              ctx.fillText(signed(r.gain), chart.width - 2, ys.getPixelForValue(i));
+            }
+          });
+          ctx.restore();
+        }
+      };
+
+      new Chart(canvas, {
+        type: "bar",
+        data: {
+          labels: rows.map(function (r) { return r.name; }),
+          datasets: [
+            { label: baseLabel, data: rows.map(function (r) { return r.basePct; }), backgroundColor: s1, hoverBackgroundColor: s1 },
+            { label: headLabel, data: rows.map(function (r) { return r.headPct; }), backgroundColor: s2, hoverBackgroundColor: s2 }
+          ]
+        },
+        plugins: [overlay],
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          layout: { padding: function (ctx) { return { top: 20, right: narrow(ctx.chart) ? 38 : 92 }; } },
+          interaction: { mode: "index", axis: "y", intersect: false },
+          datasets: { bar: { categoryPercentage: 0.7, barPercentage: 0.9, borderWidth: 0 } },
+          scales: {
+            x: {
+              min: 0, max: xmax,
+              border: { display: false },
+              grid: {
+                color: function (ctx) { return ctx.tick && ctx.tick.value === 100 ? muted : grid; },
+                drawTicks: false
+              },
+              ticks: {
+                stepSize: 25, padding: 8, color: muted, font: { family: font, size: 11 },
+                callback: function (v) { return v + "%"; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              border: { color: grid },
+              ticks: {
+                padding: 8,
+                color: function (ctx) { return ctx.index === meanIdx ? ink : ink2; },
+                font: function (ctx) { return { family: font, size: 12, weight: ctx.index === meanIdx ? "700" : "400" }; }
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: ink,
+              titleColor: "#fff",
+              bodyColor: "#fff",
+              footerColor: "rgba(255,255,255,0.8)",
+              titleFont: { family: font, size: 11, weight: "700" },
+              bodyFont: { family: font, size: 11, weight: "700" },
+              footerFont: { family: font, size: 11, weight: "400" },
+              footerMarginTop: 6,
+              padding: 8,
+              cornerRadius: 0,
+              boxWidth: 8,
+              boxHeight: 8,
+              boxPadding: 4,
+              callbacks: {
+                title: function (items) { return rows[items[0].dataIndex].name; },
+                label: function (item) {
+                  var r = rows[item.dataIndex];
+                  var raw = item.datasetIndex === 0 ? r.base : r.head;
+                  if (item.raw == null) return item.dataset.label + ": no result";
+                  if (r.isMean) return item.dataset.label + ": " + pct1(item.raw) + " of native";
+                  return item.dataset.label + ": " + num(raw) + " " + r.unit + " · " + pct1(item.raw);
+                },
+                labelColor: function (item) {
+                  var col = item.datasetIndex === 0 ? s1 : s2;
+                  return { borderColor: col, backgroundColor: col, borderWidth: 0 };
+                },
+                footer: function (items) {
+                  var r = rows[items[0].dataIndex];
+                  var out = [];
+                  if (!r.isMean) out.push(nativeLabel + ": " + num(r.native) + " " + r.unit);
+                  if (r.gain != null) out.push(signed(r.gain) + " " + word + " " + baseShort);
+                  return out;
+                }
+              }
+            }
+          }
+        }
+      });
+    })();
+  </script>
+</figure>
+{%- endif -%}
