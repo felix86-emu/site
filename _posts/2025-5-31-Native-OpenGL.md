@@ -8,7 +8,7 @@ Welcome to another felix86 blog post. This month we got Unity and 32-bit games w
 ## Easier installation
 On Ubuntu/Debian/Bianbu and possibly other distros, you can now install felix86 and a rootfs with a single command:
 ```
-curl -s https://raw.githubusercontent.com/OFFTKP/felix86/master/src/felix86/tools/install.sh -o /tmp/felix86_install.sh && bash /tmp/felix86_install.sh && rm /tmp/felix86_install.sh
+curl -fsSL https://install.felix86.com/ -o /tmp/felix86_install.sh && bash /tmp/felix86_install.sh && rm /tmp/felix86_install.sh
 ```
 
 So go ahead and try it out!
@@ -72,4 +72,4 @@ Thanks for reading the June post!
 
 [Contributions are welcome!](https://felix86.com/contrib/) Anybody interested in RISC-V or x86 can help!
 
-If you find this project interesting, please [star the repository](https://github.com/OFFTKP/felix86).
+If you find this project interesting, please [star the repository](https://github.com/felix86-emu/felix86).

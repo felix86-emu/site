@@ -28,7 +28,7 @@ FELIX86_QUIET=1 felix86 /bin/bash
 
 This should start an instance of the emulated bash that is now inside the rootfs. You can use it to run your games.
 
-To learn more, [check out the updated usage guide](https://github.com/OFFTKP/felix86/blob/master/docs/how-to-use.md).
+To learn more, [check out the updated usage guide](https://github.com/felix86-emu/felix86/blob/master/docs/how-to-use.md).
 
 
 ## AppImage support

@@ -35,4 +35,4 @@ It is the case that felix86 avoids emitting `vsetivli` instructions whenever the
 
 Thanks for reading the August post.
 
-If you like this project, please give us a star on Github: [https://github.com/OFFTKP/felix86](https://github.com/OFFTKP/felix86)
+If you like this project, please give us a star on Github: [https://github.com/felix86-emu/felix86](https://github.com/felix86-emu/felix86)

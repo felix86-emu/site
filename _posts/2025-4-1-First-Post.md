@@ -176,4 +176,4 @@ Currently I am working on thunking, using host libraries in place of guest ones 
 
 Thanks for reading the April post! That's all for now! See you in a month or two.
 
-Make sure to check out (and star) the repo: [https://github.com/OFFTKP/felix86](https://github.com/OFFTKP/felix86)
+Make sure to check out (and star) the repo: [https://github.com/felix86-emu/felix86](https://github.com/felix86-emu/felix86)

@@ -95,7 +95,7 @@ The second problem is worse. To handle that issue in the past, we used to walk t
 
 However, if we load all the registers in the dispatcher, and ensure whenever recompiled code is executed that the statically allocated registers hold correct values, we can simply pull the values from `ucontext_t` at all times and the values will not be garbage!
 
-This is what [this pull request](https://github.com/OFFTKP/felix86/pull/48) achieves.
+This is what [this pull request](https://github.com/felix86-emu/felix86/pull/48) achieves.
 
 Another issue with our former approach is that walking instructions in a block is fine, but what if we wanted to include some control flow in our blocks at some point? Then everything could break.
 
@@ -170,4 +170,4 @@ There's still a lot of work to be done -- don’t hesitate to join us!
 
 [Contributions are welcome!](https://felix86.com/contrib/)
 
-If you find this project interesting, please [star the repository](https://github.com/OFFTKP/felix86).
+If you find this project interesting, please [star the repository](https://github.com/felix86-emu/felix86).

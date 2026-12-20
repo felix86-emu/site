@@ -20,7 +20,7 @@ But Steam was always a huge goal for felix86. It has become the de facto launche
 
 Steam itself is a 32-bit app. It uses a separate 64-bit tool called the `steamwebhelper` to render the GUI using the Chromium Embedded Framework. It also uses a tool called `pressure-vessel` for containerization. It does some tricky stuff with mounts and `pivot_root`.
 
-If you'd like to try Steam, check out the [Steam setup guide](https://github.com/OFFTKP/felix86/blob/master/docs/steam.md).
+If you'd like to try Steam, check out the [Steam setup guide](https://github.com/felix86-emu/felix86/blob/master/docs/steam.md).
 
 
 #### Installation guide
@@ -56,4 +56,4 @@ This optimization is currently disabled by default as it needs more testing. To 
 
 Thanks for reading this post.
 
-If you like this project, please give us a star on Github: [https://github.com/OFFTKP/felix86](https://github.com/OFFTKP/felix86)
+If you like this project, please give us a star on Github: [https://github.com/felix86-emu/felix86](https://github.com/felix86-emu/felix86)
