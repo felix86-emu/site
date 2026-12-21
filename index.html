@@ -424,13 +424,66 @@ gallery:
     text-align: center;
   }
 
+  .press-stage {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .press-stage .press-grid {
+    position: relative;
+    z-index: 1;
+  }
+
+  .press-mascot {
+    --size: 112px;
+    position: absolute;
+    z-index: 0;
+    left: calc(80px - var(--size) / 2);
+    top: calc(var(--size) * -1);
+    width: var(--size);
+    height: var(--size);
+    transform-origin: 50% 100%;
+    pointer-events: none;
+  }
+
+  .press-mascot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
   @media (max-width: 720px) {
     .press {
       padding: 28px 0;
     }
 
+    .press-mascot {
+      --size: 82px;
+    }
+
     .press-inner {
       padding: 0 16px;
+    }
+  }
+
+  .videos-inner {
+    position: relative;
+  }
+
+  .videos-mascot {
+    position: absolute;
+    right: min(16px, calc(316px - 25vw));
+    bottom: -60px;
+    width: 124px;
+    height: auto;
+    pointer-events: none;
+  }
+
+  @media (max-width: 720px) {
+    .videos-mascot {
+      right: 8px;
+      bottom: -100px;
+      width: 88px;
     }
   }
 
@@ -445,7 +498,7 @@ gallery:
 
   @media (max-width: 720px) {
     .videos {
-      padding: 32px 0 0 0;
+      padding: 32px 0 48px 0;
     }
 
     .videos-inner {
@@ -551,7 +604,12 @@ gallery:
 <section class="press">
   <div class="press-inner">
     <h2>Press</h2>
-    {% include press.html %}
+    <div id="press-stage" class="press-stage">
+      <div id="press-mascot" class="press-mascot" aria-hidden="true">
+        <img src="{{ site.baseurl }}/images/felix86Business.png" alt="" width="300" height="300" />
+      </div>
+      {% include press.html %}
+    </div>
   </div>
 </section>
 
@@ -559,6 +617,7 @@ gallery:
   <div class="videos-inner">
     <h2>Videos</h2>
     {% include videos.html %}
+    <img class="videos-mascot" src="{{ site.baseurl }}/images/felix86NoThoughts.png" alt="" width="300" height="300" />
   </div>
 </section>
 
@@ -745,4 +804,160 @@ gallery:
       }, 1000);
     });
   });
+</script>
+
+<script>
+  (() => {
+    const stage = document.getElementById('press-stage');
+    const mascot = document.getElementById('press-mascot');
+    if (!stage || !mascot) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const img = mascot.querySelector('img');
+    const images = Array.from(stage.querySelectorAll('.press-image'));
+    if (images.length === 0) return;
+
+    const pointer = { x: -9999, y: -9999 };
+    const rand = (min, max) => min + Math.random() * (max - min);
+    const order = ['left', 'right', 'up'];
+    let turn = 0;
+    let spot = null;
+    let shown = 0;
+    let greeting = null;
+    let timers = [];
+
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const cancel = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+    };
+
+    const slide = (visible, ms, easing) => {
+      shown = visible;
+      img.style.transition = `transform ${ms}ms ${easing}`;
+      img.style.transform = `translateY(${(1 - visible) * 100}%)`;
+    };
+
+    const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+    const pickSpot = (where) => {
+      const box = stage.getBoundingClientRect();
+      const size = mascot.offsetWidth;
+      const cards = images.map((el) => el.getBoundingClientRect());
+      const left = where === 'left';
+
+      if (where !== 'up') {
+        const room = left ? box.left : document.documentElement.clientWidth - box.right;
+        const edge = left ? box.left : box.right;
+        if (room >= size) {
+          const card = pick(cards.filter((c) => Math.abs((left ? c.left : c.right) - edge) < 4));
+          return {
+            x: left ? size * 0.21 : box.width - size * 0.21,
+            y: card.top - box.top + card.height * 0.45,
+            angle: left ? -55 : 55,
+            flip: left,
+          };
+        }
+      }
+
+      const top = cards.filter((c) => Math.abs(c.top - cards[0].top) < 4);
+      const margin = size / 2 + 16;
+      let card = pick(top);
+      let atLeft = Math.random() < 0.5;
+      if (where !== 'up') {
+        card = left ? top[0] : top[top.length - 1];
+        atLeft = left;
+      }
+      return {
+        x: (atLeft ? card.left + margin : card.right - margin) - box.left,
+        y: 0,
+        angle: 0,
+        flip: false,
+      };
+    };
+
+    const near = (target, visible) => {
+      const box = stage.getBoundingClientRect();
+      const size = mascot.offsetWidth;
+      const pad = 18;
+      if (target.angle !== 0 && pointer.x > box.left && pointer.x < box.right) return false;
+      const dx = pointer.x - box.left - target.x;
+      const dy = pointer.y - box.top - target.y;
+      const a = -target.angle * Math.PI / 180;
+      const x = dx * Math.cos(a) - dy * Math.sin(a);
+      const y = dx * Math.sin(a) + dy * Math.cos(a);
+      return Math.abs(x) < size / 2 + pad && y < 0 && y > -size * visible - pad;
+    };
+
+    const place = (next) => {
+      spot = next;
+      const size = mascot.offsetWidth;
+      mascot.style.left = `${spot.x - size / 2}px`;
+      mascot.style.top = `${spot.y - size}px`;
+      mascot.style.transform = `rotate(${spot.angle}deg) scaleX(${spot.flip ? -1 : 1})`;
+    };
+
+    const peek = () => {
+      cancel();
+      const next = pickSpot(order[turn]);
+      if (near(next, 1)) {
+        later(peek, 500);
+        return;
+      }
+      place(next);
+      slide(0.3, 1100, 'ease-out');
+      later(() => slide(0.62, 1400, 'ease-in-out'), 1700);
+      later(() => slide(1, 1600, 'ease-in-out'), 4200);
+    };
+
+    const hide = () => {
+      cancel();
+      if (greeting) greeting.disconnect();
+      greeting = null;
+      slide(0, 130, 'ease-in');
+      turn = (turn + 1) % order.length;
+      later(peek, rand(900, 1700));
+    };
+
+    const forget = () => {
+      pointer.x = -9999;
+      pointer.y = -9999;
+    };
+
+    const check = (e) => {
+      const touch = e.pointerType === 'touch';
+      if (touch && e.type === 'pointermove') return;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      if (spot && shown > 0 && near(spot, shown)) hide();
+      if (touch) forget();
+    };
+
+    document.addEventListener('pointermove', check);
+    document.addEventListener('pointerdown', check);
+    document.documentElement.addEventListener('pointerleave', forget);
+
+    let width = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      if (greeting) {
+        place(pickSpot(order[turn]));
+        return;
+      }
+      cancel();
+      slide(0, 130, 'ease-in');
+      later(peek, 900);
+    });
+
+    place(pickSpot(order[turn]));
+    slide(0.8, 0, 'linear');
+    greeting = new IntersectionObserver((entries) => {
+      if (!greeting || !entries.some((entry) => entry.isIntersecting)) return;
+      greeting.disconnect();
+      greeting = null;
+      later(() => slide(1, 700, 'cubic-bezier(0.34, 1.3, 0.64, 1)'), 450);
+    }, { rootMargin: '0px 0px -15% 0px', threshold: 0.9 });
+    greeting.observe(mascot);
+  })();
 </script>
