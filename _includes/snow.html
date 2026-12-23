@@ -1,0 +1,108 @@
+<style>
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background: #2b2b2b;
+    color: #ececec;
+  }
+
+  h1, h2, h3, h4, h5, h6,
+  .footer-column h4 {
+    color: #ffffff;
+  }
+
+  a, a:hover, a:active,
+  .footer-column a:hover {
+    color: #a5d0ff;
+  }
+
+  nav a, nav a:hover,
+  .footer-column a {
+    color: #ececec;
+  }
+
+  .date,
+  .site-description,
+  .footer-bottom {
+    color: #c8c8c8;
+  }
+
+  code {
+    color: #ffb3c6;
+    background-color: #3d3d3d;
+  }
+
+  .masthead,
+  .wrapper-footer,
+  .footer-column li,
+  .footer-bottom {
+    border-color: #454545;
+  }
+
+  .wrapper-footer {
+    background-color: #212121;
+  }
+
+  .snow {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .snow-left {
+    left: 0;
+    right: calc(50% + 375px);
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 40px);
+    mask-image: linear-gradient(to left, transparent, #000 40px);
+  }
+
+  .snow-right {
+    left: calc(50% + 375px);
+    right: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 40px);
+    mask-image: linear-gradient(to right, transparent, #000 40px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snow {
+      display: none;
+    }
+  }
+</style>
+<div class="snow snow-left" aria-hidden="true"></div>
+<div class="snow snow-right" aria-hidden="true"></div>
+<script src="https://cdn.jsdelivr.net/npm/magic-snowflakes@7.1.0/dist/snowflakes.min.js"
+  integrity="sha384-/FtadVcSVw57gdcm3p62fBb1XnhD+vDbJJQxHDp4+m5JwTc+hAg74azlT02QKK8x"
+  crossorigin="anonymous"></script>
+<script>
+  document.querySelectorAll(".snow").forEach(function (side) {
+    var snow = new Snowflakes({
+      container: side,
+      color: "#ffffff",
+      count: Math.max(40, Math.round(side.clientWidth * side.clientHeight / 4000)),
+      minSize: 8,
+      maxSize: 18,
+      minOpacity: 0.4,
+      maxOpacity: 1,
+      speed: 0.8
+    });
+    side.querySelectorAll(".snowflake").forEach(function (flake) {
+      flake.style.animationIterationCount = "infinite";
+      flake.style.animationDelay = -Math.random() * parseFloat(flake.style.animationDuration) + "s";
+      flake.addEventListener("animationiteration", function (event) {
+        if (event.target === flake) flake.style.left = Math.random() * 99 + "%";
+      });
+    });
+    function freezeWhenHidden() {
+      if (document.hidden) snow.stop();
+      else snow.start();
+    }
+    document.addEventListener("visibilitychange", freezeWhenHidden);
+    freezeWhenHidden();
+  });
+</script>
