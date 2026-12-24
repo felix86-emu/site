@@ -1909,13 +1909,13 @@ permalink: /compat/
     <span class="status green">Working</span>
   </div>
 </div>
-<div class="game-card" data-category="not-working">
+<div class="game-card" data-category="working">
   <div class="game-image-container">
-    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/37.jpg" alt="Death Trash (Demo)" class="game-image">
+    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/37.jpg" alt="Death Trash" class="game-image">
   </div>
   <div class="game-info">
-    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/37">Death Trash (Demo)</a></h3>
-    <span class="status red">Not Working</span>
+    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/37">Death Trash</a></h3>
+    <span class="status green">Working</span>
   </div>
 </div>
 <div class="game-card" data-category="working">
