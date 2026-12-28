@@ -363,6 +363,15 @@ permalink: /compat/
   <div id="all-games" style="display: none">
 <div class="game-card" data-category="working">
   <div class="game-image-container">
+    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/228.jpg" alt="Metal Gear Solid" class="game-image">
+  </div>
+  <div class="game-info">
+    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/228">Metal Gear Solid</a></h3>
+    <span class="status green">Working</span>
+  </div>
+</div>
+<div class="game-card" data-category="working">
+  <div class="game-image-container">
     <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/227.jpg" alt="Fallout 3: Game of the Year Edition" class="game-image">
   </div>
   <div class="game-info">
@@ -1873,13 +1882,13 @@ permalink: /compat/
     <span class="status green">Working</span>
   </div>
 </div>
-<div class="game-card" data-category="partial">
+<div class="game-card" data-category="working">
   <div class="game-image-container">
-    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/56.jpg" alt="Witcher 3" class="game-image">
+    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/56.jpg" alt="The Witcher 3: Wild Hunt — Remastered" class="game-image">
   </div>
   <div class="game-info">
-    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/56">Witcher 3</a></h3>
-    <span class="status yellow">Partially Working</span>
+    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/56">The Witcher 3: Wild Hunt — Remastered</a></h3>
+    <span class="status green">Working</span>
   </div>
 </div>
 <div class="game-card" data-category="working">
@@ -1900,13 +1909,13 @@ permalink: /compat/
     <span class="status yellow">Partially Working</span>
   </div>
 </div>
-<div class="game-card" data-category="partial">
+<div class="game-card" data-category="working">
   <div class="game-image-container">
-    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/53.jpg" alt="Witcher 2" class="game-image">
+    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/53.jpg" alt="The Witcher 2: Assassins of Kings Enhanced Edition" class="game-image">
   </div>
   <div class="game-info">
-    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/53">Witcher 2</a></h3>
-    <span class="status yellow">Partially Working</span>
+    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/53">The Witcher 2: Assassins of Kings Enhanced Edition</a></h3>
+    <span class="status green">Working</span>
   </div>
 </div>
 <div class="game-card" data-category="working">
