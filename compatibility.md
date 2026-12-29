@@ -363,6 +363,15 @@ permalink: /compat/
   <div id="all-games" style="display: none">
 <div class="game-card" data-category="working">
   <div class="game-image-container">
+    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/229.jpg" alt="Alien: Isolation" class="game-image">
+  </div>
+  <div class="game-info">
+    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/229">Alien: Isolation</a></h3>
+    <span class="status green">Working</span>
+  </div>
+</div>
+<div class="game-card" data-category="working">
+  <div class="game-image-container">
     <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/228.jpg" alt="Metal Gear Solid" class="game-image">
   </div>
   <div class="game-info">
@@ -1333,13 +1342,13 @@ permalink: /compat/
     <span class="status green">Working</span>
   </div>
 </div>
-<div class="game-card" data-category="partial">
+<div class="game-card" data-category="working">
   <div class="game-image-container">
-    <img loading="lazy" src="{{ site.baseurl }}/images/felix86NoThoughts.png" alt="Divinity: Original Sin - Enhanced Edition" class="game-image">
+    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/118.jpg" alt="Divinity: Original Sin - Enhanced Edition" class="game-image">
   </div>
   <div class="game-info">
     <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/118">Divinity: Original Sin - Enhanced Edition</a></h3>
-    <span class="status yellow">Partially Working</span>
+    <span class="status green">Working</span>
   </div>
 </div>
 <div class="game-card" data-category="working">
