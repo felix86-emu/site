@@ -1990,13 +1990,13 @@ permalink: /compat/
     <span class="status green">Working</span>
   </div>
 </div>
-<div class="game-card" data-category="not-working">
+<div class="game-card" data-category="working">
   <div class="game-image-container">
-    <img loading="lazy" src="{{ site.baseurl }}/images/felix86NoThoughts.png" alt="A Hat In Time (Windows)" class="game-image">
+    <img loading="lazy" src="{{ site.baseurl }}/images/compatibility/45.jpg" alt="A Hat In Time" class="game-image">
   </div>
   <div class="game-info">
-    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/45">A Hat In Time (Windows)</a></h3>
-    <span class="status red">Not Working</span>
+    <h3 class="game-title"><a href="https://github.com/felix86-emu/compatibility-list/issues/45">A Hat In Time</a></h3>
+    <span class="status green">Working</span>
   </div>
 </div>
 <div class="game-card" data-category="working">

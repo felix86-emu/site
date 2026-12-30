@@ -13,4 +13,10 @@ cd ..
 DOCS_DIR=$(mktemp -d)
 git clone https://github.com/felix86-emu/docs $DOCS_DIR
 cd $DOCS_DIR
-mkdocs build -d $SITE_DIR/docs
+BUILD_DIR=$(mktemp -d)
+mkdocs build -d $BUILD_DIR
+if diff -rq -x 'sitemap.xml*' $BUILD_DIR $SITE_DIR/docs; then
+  echo "docs is already up to date"
+else
+  mkdocs build -d $SITE_DIR/docs
+fi
