@@ -2,11 +2,11 @@
 layout: page
 title: Benchmarks
 permalink: /benchmarks/
-description: felix86 26.12 CPU benchmark results on a SpacemiT K3 board, shown as a percentage of native RISC-V speed.
-bench_set: cpu2612
-bench_history: cpu2608,cpu2611,cpu2610,cpu2612
+description: felix86 27.01 CPU benchmark results on a SpacemiT K3 board, shown as a percentage of native RISC-V speed.
+bench_set: cpu2701
+bench_history: cpu2608,cpu2611,cpu2610,cpu2612,cpu2701
 bench_builds: builds2611
-bench_release: felix86 26.12
+bench_release: felix86 27.01
 ---
 
 These are the latest CPU benchmark results, for **{{ page.bench_release }}**.

@@ -1,0 +1,34 @@
+<script>
+(function () {
+  var root = document.currentScript.closest(".bench-picker");
+  var headings = Array.from(root.querySelectorAll("h3"));
+  var tables = Array.from(root.querySelectorAll(".bench-table"));
+  var group = document.createElement("div");
+  group.className = "bench-picker-group";
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", "{{ include.label }}");
+  var buttons = headings.map(function (heading, i) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "bench-picker-button";
+    button.textContent = heading.textContent.split(":")[0];
+    button.title = heading.textContent;
+    button.addEventListener("click", function () {
+      show(i);
+    });
+    heading.hidden = true;
+    group.append(button);
+    return button;
+  });
+  function show(selected) {
+    tables.forEach(function (table, i) {
+      table.hidden = i !== selected;
+    });
+    buttons.forEach(function (button, i) {
+      button.setAttribute("aria-pressed", i === selected);
+    });
+  }
+  root.prepend(group);
+  show(0);
+})();
+</script>
