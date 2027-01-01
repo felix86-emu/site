@@ -835,34 +835,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../users/amdgpu/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    AMDGPU installation guide
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../users/usage-guide/" class="md-nav__link">
         
   
@@ -891,6 +863,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../users/profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profiles and configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../users/steam/" class="md-nav__link">
         
   
@@ -899,6 +899,34 @@
     
   
     Steam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../users/amdgpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AMDGPU installation guide
   
 
     
@@ -1447,7 +1475,7 @@
 <ul>
 <li>
 <p><strong>Address cache</strong>: A faster guest-to-host translation method that is implemented in RISC-V assembly. The following pseudocode explains how it works:
-    <div class="language-c++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">Translation</span><span class="w"> </span><span class="n">trans</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">address_cache</span><span class="p">[</span><span class="n">guest_address</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0xFFFF</span><span class="p">];</span>
+    <div class="language-c++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">Translation</span><span class="w"> </span><span class="n">trans</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">address_cache</span><span class="p">[</span><span class="n">guest_address</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x1FFFF</span><span class="p">];</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">trans</span><span class="p">.</span><span class="n">guest_address</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">guest_address</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">trans</span><span class="p">.</span><span class="n">host_address</span><span class="p">;</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
@@ -1504,7 +1532,7 @@
 </ul>
 <h4 id="p">P</h4>
 <ul>
-<li><strong>Profiles</strong>: A way to fully or partially override a specific set of configurations in felix86. Set using the <code>FELIX86_PROFILE</code> environment variable as a path to a configuration file.</li>
+<li><strong>Profiles</strong>: A way to fully or partially override a specific set of configurations in felix86. Set using the <code>FELIX86_PROFILE</code> environment variable as a profile name or a path to a configuration file.</li>
 </ul>
 <h4 id="r">R</h4>
 <ul>

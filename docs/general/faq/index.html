@@ -781,34 +781,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../users/amdgpu/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    AMDGPU installation guide
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../users/usage-guide/" class="md-nav__link">
         
   
@@ -837,6 +809,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../users/profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profiles and configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../users/steam/" class="md-nav__link">
         
   
@@ -845,6 +845,34 @@
     
   
     Steam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../users/amdgpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AMDGPU installation guide
   
 
     
@@ -1335,8 +1363,9 @@
   <h1>FAQ</h1>
 
 <h2 id="what-is-a-rootfs-and-how-is-it-used">What is a rootfs and how is it used?</h2>
-<p>In order to use felix86, you need a rootfs &ndash; a directory that contains all the x86 libraries that your programs may need. Upon running, felix86 will perform a fake, <strong>rootless</strong> mount of folders such as <code>/dev</code>, <code>/proc</code>, <code>/sys</code> and others inside the rootfs. Any guest application will solely exist inside the rootfs. For example, if your rootfs is at <code>/opt/felix86/rootfs</code> and a program accesses <code>/home/ubuntu/myfile</code>, this access will be translated to <code>/opt/felix86/rootfs/home/ubuntu/myfile</code> inside the rootfs. This is accomplished by doing full path resolution in userspace, before passing the final resolved and symlink-free path to the kernel. As a consequence, filesystem accesses such as <code>/..</code>, or symlinks that point backwards will not escape the rootfs.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> From the prespective of the application, it is equivalent to being chrooted inside the rootfs.</p>
-<p>This means that the rootfs will also contain all the data that applications produce. For example, if a game normally saves to <code>/home/ubuntu/.config/MyGame/data.toml</code>, when ran through felix86 the actual location will be at <code>/opt/felix86/rootfs/home/ubuntu/.config/MyGame/data.toml</code>.</p>
+<p>In order to use felix86, you need a rootfs &ndash; a directory that contains all the x86 libraries that your programs may need. Upon running, felix86 will perform a fake, <strong>rootless</strong> mount of folders such as <code>/dev</code>, <code>/proc</code>, <code>/sys</code> and others inside the rootfs. Any guest application will solely exist inside the rootfs. For example, if your rootfs is at <code>/opt/felix86/rootfs</code> and a program accesses <code>/var/lib/myfile</code>, this access will be translated to <code>/opt/felix86/rootfs/var/lib/myfile</code> inside the rootfs. This is accomplished by doing full path resolution in userspace, before passing the final resolved and symlink-free path to the kernel. As a consequence, filesystem accesses such as <code>/..</code>, or symlinks that point backwards will not escape the rootfs.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> From the prespective of the application, it is equivalent to being chrooted inside the rootfs.</p>
+<p>This means that the rootfs will also contain data that applications write outside of the mounted folders. For example, if a program writes to <code>/var/lib/MyApp/data.toml</code>, when ran through felix86 the actual location will be at <code>/opt/felix86/rootfs/var/lib/MyApp/data.toml</code>.</p>
+<p>The host <code>/home</code> is also mounted inside the rootfs by default. If a game saves to <code>/home/ubuntu/.config/MyGame/data.toml</code>, the file will be in that same location on your host system. If you disable <code>FELIX86_MOUNT_HOME</code>, it will be at <code>/opt/felix86/rootfs/home/ubuntu/.config/MyGame/data.toml</code> instead.</p>
 <p>You can easily install new packages inside the rootfs. Once inside a privileged felix86 shell (run <code>sudo felix86 --shell</code>) you can use the package manager as normal. For example, if you installed the Ubuntu rootfs, <code>apt</code> can be used.</p>
 <p>The <a href="../../users/installation-guide/">installation guide</a> provides info on automatic and manual rootfs installation.</p>
 <h3 id="does-this-mean-i-can-only-run-applications-that-are-inside-the-rootfs">Does this mean I can only run applications that are inside the rootfs?</h3>
@@ -1344,8 +1373,8 @@
 <h3 id="how-can-i-change-my-rootfs">How can I change my rootfs?</h3>
 <p>As with most configurations, there are two options:</p>
 <ul>
-<li>Set the <code>rootfs</code> option in the config file<ul>
-<li>Can be done using <code>sudo felix86 --set-config general.rootfs=/path/to/rootfs</code></li>
+<li>Set the <code>rootfs_path</code> option in the config file<ul>
+<li>Can be done using <code>sudo felix86 --set-config general.rootfs_path=/path/to/rootfs</code></li>
 </ul>
 </li>
 <li>Set the <code>FELIX86_ROOTFS</code> environment variable (overrides config value)</li>
@@ -1387,7 +1416,7 @@ and it is hosted from the <a href="https://github.com/felix86-emu/install">felix
 <p>But what happens when a process is cloned with the <code>CLONE_VM</code> flag? On the guest side, the guest will prepare a new TLS and pass it to the clone arguments. But the host now needs to run the equivalent clone syscall. Problem is, the host hasn&rsquo;t prepared a TLS, or a stack. There is no function like <code>allocateStackAndTLS</code> in glibc, so we&rsquo;d have to create the TLS ourselves from within felix86. However, the TLS details are internal to libc and would require us looking into the internal implementation and rewriting it. If the internal structs, which weren&rsquo;t meant to be recreated from outside, were to add or remove members, our implementation would suddenly become incompatible with those versions of glibc. In regular programs, the TLS is either created on initialization code or during <code>pthread_create</code>.</p>
 <p>The majority of clone syscalls called will either not have <code>CLONE_VM</code>, which means we don&rsquo;t need to care about the TLS as the new process will be on its own address space, or their flags will match up exactly with the flags used by <code>pthread_create</code>. Since the vast majority of <code>clone</code> syscalls with the <code>CLONE_VM</code> flag are from <code>pthread_create</code>, we can just the host side <code>pthread_create</code> with no modification. But we do care about supporting the rare cases of the flags not matching up perfectly. Previously we would run a <code>clone</code> with the correct flags and a <code>pthread_create</code> inside the <code>clone</code> to create the TLS. The original process would then die and from the guest point of view the cloned process is the one created by the host <code>pthread_create</code>. This can lead to issues though, as the thread created inside the clone is not a thread group leader as it was supposed to be if <code>CLONE_THREAD</code> wasn&rsquo;t passed.</p>
 <p>For this reason, felix86 26.07 can make use of a custom pthread attribute that exists in <a href="https://github.com/felix86-emu/glibc">the glibc fork</a>. The pthread attribute allows for specifying custom flags to pass to the <code>clone</code> syscall called by <code>pthread_create</code>. This fork is automatically installed with the installer script, but the emulator will continue to work without it. If the custom attribute is not present the old method of supporting rare clone flags is used.</p>
-<p>Instead of forking glibc, other options were considered. As mentioned, creating the TLS ourselves is not worth pursuing. Binary patching was considered as a way of capturing the clone syscall called from the <code>pthread_create</code> handler. This would be theoretically possible, however it is difficult. You would want to replace the <code>ECALL</code> with a jump to a handler. It would need to be a <code>C.LD</code> + <code>C.JALR</code>. However, <code>C.LD</code> can&rsquo;t load from <code>$gp</code>, which holds our <code>ThreadState</code>. We can&rsquo;t <code>C.LD</code> from the stack like we do in <code>invalidate_caller_thunk</code> because we don&rsquo;t control the stack at that point since we aren&rsquo;t in JIT code. A faulting instruction could be used to handle the syscall in a signal handler. However, <code>pthread_create</code> will block all signals before calling clone, which means we&rsquo;d need to patch the <code>sigprocmask</code> too, and it gets too hacky. It&rsquo;s possible the syscall user dispatch feature could be used, but it doesn&rsquo;t exist on RISC-V. And we can&rsquo;t <code>LD_PRELOAD</code> the <code>clone</code> function, because <code>pthread_create</code> tries a raw <code>clone3</code> first, which can&rsquo;t be preloaded. For these reasons, forking glibc was the decision.</p>
+<p>Instead of forking glibc, other options were considered. As mentioned, creating the TLS ourselves is not worth pursuing. Binary patching was considered as a way of capturing the clone syscall called from the <code>pthread_create</code> handler. This would be theoretically possible, however it is difficult. You would want to replace the <code>ECALL</code> with a jump to a handler. It would need to be a <code>C.LD</code> + <code>C.JALR</code>. However, <code>C.LD</code> can&rsquo;t load from <code>$gp</code>, which holds our <code>ThreadState</code>. We can&rsquo;t <code>C.LD</code> from the stack like we do in <code>invalidate_caller_thunk</code> because we don&rsquo;t control the stack at that point since we aren&rsquo;t in JIT code. A faulting instruction could be used to handle the syscall in a signal handler. However, <code>pthread_create</code> will block all signals before calling clone, which means we&rsquo;d need to patch the <code>sigprocmask</code> too, and it gets too hacky. It&rsquo;s possible the syscall user dispatch feature could be used, but older RISC-V kernels don&rsquo;t support it. And we can&rsquo;t <code>LD_PRELOAD</code> the <code>clone</code> function, because <code>pthread_create</code> tries a raw <code>clone3</code> first, which can&rsquo;t be preloaded. For these reasons, forking glibc was the decision.</p>
 <h3 id="does-that-mean-that-felix86-will-not-work-with-upstream-glibc">Does that mean that felix86 will not work with upstream glibc?</h3>
 <p>Felix86 will <strong>always work</strong> with an upstream glibc, and &gt;99% of programs will not care. It is rare that a program uses <code>CLONE_VM</code> without <code>CLONE_VFORK</code> and without the flags being the exact same as the ones used by <code>pthread_create</code>, because 99% of cases a process calls <code>clone</code> with <code>CLONE_VM</code>, it is creating a thread, or using <code>CLONE_VFORK</code> which is handled differently.</p>
 <div class="footnote">

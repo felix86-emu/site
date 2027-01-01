@@ -14,7 +14,7 @@
         <link rel="prev" href="../supported-devices/">
       
       
-        <link rel="next" href="../amdgpu/">
+        <link rel="next" href="../usage-guide/">
       
       
         
@@ -764,34 +764,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../amdgpu/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    AMDGPU installation guide
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../usage-guide/" class="md-nav__link">
         
   
@@ -820,6 +792,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profiles and configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../steam/" class="md-nav__link">
         
   
@@ -828,6 +828,34 @@
     
   
     Steam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../amdgpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AMDGPU installation guide
   
 
     
@@ -1426,9 +1454,9 @@ There&rsquo;s many ways to create an x86 rootfs. The felix86 project uses Docker
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo<span class="w"> </span>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span><span class="s2">"felix86-rootfs"</span><span class="w"> </span><span class="s2">"."</span>
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>sudo<span class="w"> </span>docker<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span><span class="s2">"felix86-rootfs"</span><span class="w"> </span><span class="s2">"felix86-rootfs"</span>
 </span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>sudo<span class="w"> </span>docker<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="s2">"felix86-rootfs"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>bsdtar<span class="w"> </span>-czf<span class="w"> </span>-<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span>--exclude<span class="o">=</span>media<span class="w"> </span>--exclude<span class="o">=</span>mnt<span class="w"> </span>--exclude<span class="o">=</span>root<span class="w"> </span>--exclude<span class="o">=</span>srv<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span>--exclude<span class="o">=</span>boot<span class="w"> </span>--exclude<span class="o">=</span>home<span class="w"> </span>--exclude<span class="o">=</span>run<span class="w"> </span>--exclude<span class="o">=</span>proc<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span>--exclude<span class="o">=</span>sys<span class="w"> </span>--exclude<span class="o">=</span>dev<span class="w"> </span>--exclude<span class="o">=</span>tmp<span class="w"> </span>--exclude<span class="o">=</span>.dockerenv<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span>--exclude<span class="o">=</span><span class="s1">'^media'</span><span class="w"> </span>--exclude<span class="o">=</span><span class="s1">'^mnt'</span><span class="w"> </span>--exclude<span class="o">=</span><span class="s1">'^root'</span><span class="w"> </span>--exclude<span class="o">=</span><span class="s1">'^srv'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span>--exclude<span class="o">=</span><span class="s1">'^boot'</span><span class="w"> </span>--exclude<span class="o">=</span><span class="s1">'^home'</span><span class="w"> </span>--exclude<span class="o">=</span><span class="s1">'^run'</span><span class="w"> </span>--exclude<span class="o">=</span><span class="s1">'^proc'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span>--exclude<span class="o">=</span><span class="s1">'^sys'</span><span class="w"> </span>--exclude<span class="o">=</span><span class="s1">'^dev'</span><span class="w"> </span>--exclude<span class="o">=</span><span class="s1">'^tmp'</span><span class="w"> </span>--exclude<span class="o">=</span><span class="s1">'^\.dockerenv'</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">    </span>@-<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"felix86-rootfs.tar.gz"</span>
 </span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>sudo<span class="w"> </span>docker<span class="w"> </span>rm<span class="w"> </span><span class="s2">"felix86-rootfs"</span>
 </span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>sudo<span class="w"> </span>docker<span class="w"> </span>rmi<span class="w"> </span><span class="s2">"felix86-rootfs"</span>

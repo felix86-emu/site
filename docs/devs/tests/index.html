@@ -645,34 +645,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../users/amdgpu/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    AMDGPU installation guide
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../users/usage-guide/" class="md-nav__link">
         
   
@@ -701,6 +673,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../users/profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profiles and configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../users/steam/" class="md-nav__link">
         
   
@@ -709,6 +709,34 @@
     
   
     Steam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../users/amdgpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AMDGPU installation guide
   
 
     
@@ -1185,12 +1213,12 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/felix86-emu/binary_tests
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>binary_tests
 </span></code></pre></div></p>
-<p>You can use the <code>install_tests.sh</code> script to download the binary tests:
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>./install_tests.sh<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>/binaries
+<p>You can use the <code>install-tests.sh</code> script to download the binary tests:
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>./install-tests.sh<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>/binaries
 </span></code></pre></div></p>
-<p>Then to run the tests, temporarily disable binfmt_misc usage and use the <code>run_tests.sh</code> script:
+<p>Then to run the tests, temporarily disable binfmt_misc usage and use the <code>run-tests.sh</code> script:
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">FELIX86_BINFMT_MISC_INSTALLED</span><span class="o">=</span><span class="m">0</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>./run_tests.sh<span class="w"> </span>/path/to/felix86<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>/binaries
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>./run-tests.sh<span class="w"> </span>/path/to/felix86<span class="w"> </span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span>/binaries
 </span></code></pre></div></p>
 
 

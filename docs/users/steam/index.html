@@ -11,10 +11,10 @@
         <link rel="canonical" href="https://felix86.com/docs/users/steam/">
       
       
-        <link rel="prev" href="../usage-guide/">
+        <link rel="prev" href="../profiles/">
       
       
-        <link rel="next" href="../troubleshooting/">
+        <link rel="next" href="../amdgpu/">
       
       
         
@@ -649,14 +649,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../amdgpu/" class="md-nav__link">
+      <a href="../usage-guide/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    AMDGPU installation guide
+    Usage guide
   
 
     
@@ -677,14 +677,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../usage-guide/" class="md-nav__link">
+      <a href="../profiles/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Usage guide
+    Profiles and configuration
   
 
     
@@ -808,6 +808,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../amdgpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AMDGPU installation guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1265,29 +1293,18 @@
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sed<span class="w"> </span>-i<span class="w"> </span>-E<span class="w"> </span><span class="s1">'s/^Exec=(.*)$/Exec=felix86 --shell="\1"/'</span><span class="w"> </span>~/Desktop/steam.desktop
 </span></code></pre></div></p>
 <h3 id="profiles">Profiles</h3>
-<p>You can make a Steam game load a specific felix86 profile.</p>
-<p>Create a file in <code>~/.config/felix86/profiles/steam/&lt;appid&gt;.toml</code> where <code>&lt;appid&gt;</code> is replaced with the app id of the game.</p>
-<p>The app id can be obtained by the Steam store URL of the game. For example, the game Overcooked 2 has the URL <code>https://store.steampowered.com/app/728880/Overcooked_2/</code>, so the app id is <code>728880</code>.</p>
-<p>Inside this file you can set custom configurations. Let&rsquo;s say for example you want to enable TSO, thunking, and reduced precision mode for Overcooked 2.
-You would run <code>vim ~/.config/felix86/profiles/steam/728880.toml</code> and write the following:
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>[General]
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>enabled_thunks = "vk,wl,glx"
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>[Performance]
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>always_tso = true
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>reduced_precision = 1
-</span></code></pre></div></p>
-<p>The next time you run the game through Steam the profile will automatically be loaded. Steam <strong>doesn&rsquo;t need to be restarted</strong>, the game will pick up on the file.</p>
+<p>You can make a Steam game load a specific felix86 profile. See <a href="../profiles/#steam-profiles">Steam profiles</a>.</p>
 <h3 id="troubleshooting">Troubleshooting</h3>
 <p>It shouldn&rsquo;t have any issues, but if it does, try with <code>-no-cef-sandbox</code>.</p>
 <p>If you&rsquo;re having GPU issues, you can also disable the GPU with <code>-cef-disable-gpu</code>.</p>
 <p>If you&rsquo;re having issues on Wayland, you may need <code>SDL_VIDEODRIVER=x11</code>.</p>
 <p><strong>No Steam icon on taskbar in Bianbu:</strong></p>
 <p>Make a file in <code>~/.local/share/applications/steamwebhelper.desktop</code> to match <code>steamwebhelper</code> to the Steam icon.
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>[Desktop Entry]
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Type=Application
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Name=Steam
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>Icon=steam
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>NoDisplay=true
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>[Desktop Entry]
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Type=Application
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>Name=Steam
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Icon=steam
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>NoDisplay=true
 </span></code></pre></div></p>
 
 

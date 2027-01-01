@@ -647,34 +647,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../users/amdgpu/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    AMDGPU installation guide
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../users/usage-guide/" class="md-nav__link">
         
   
@@ -703,6 +675,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../users/profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profiles and configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../users/steam/" class="md-nav__link">
         
   
@@ -711,6 +711,34 @@
     
   
     Steam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../users/amdgpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AMDGPU installation guide
   
 
     
@@ -1238,17 +1266,16 @@
 <p>The register state in this struct may not be fully up to date, if the currently executing code is recompiled code. Some data may be modified in their respective RISC-V registers. To get their value you&rsquo;d have to inspect the corresponding statically allocated host register. See <a href="../allocations/">allocations</a>.</p>
 </div>
 <p>When in JIT code, the current block <code>rip</code> is stored in <code>s11</code> register, viewed as <code>p/x $s11</code>. When not in JIT code, it can be viewed as <code>p/x ThreadState::Get()-&gt;rip</code>.</p>
-<p>Logs for every run are stored in <code>/tmp</code>. If felix86 is started with <code>FELIX86_QUIET</code> or through <code>felix86 --shell</code>, no logs will be generated. You can enter a shell with <code>felix86 /path/to/rootfs/bin/bash</code> to enable logging.</p>
+<p>Logs are printed to the terminal. Using <code>FELIX86_LOG_FILE=1</code> will also write them to a file in <code>/tmp</code>. If felix86 is started with <code>FELIX86_QUIET</code> or through <code>felix86 --shell</code>, no logs will be generated. You can enter a shell with <code>felix86 --shell-debug</code> to enable logging.</p>
 <h2 id="useful-functions">Useful functions</h2>
 <p>When built as <code>RelWithDebInfo</code>, some functions can be called from gdb to assist with debugging.</p>
-<p>The <code>disassemble(u64)</code> function can disassemble x86 code at an address. When in JIT code, you can view the disassembly of the current block using <code>disassemble($gp)</code>.</p>
+<p>The <code>disassemble(u64)</code> function can disassemble x86 code at an address. When in JIT code, you can view the disassembly of the current block using <code>disassemble($s11)</code>.</p>
 <p>The <code>print_address(u64)</code> function can print the symbol, if any, at an address.</p>
 <h2 id="useful-configurations">Useful configurations</h2>
 <p>The <code>FELIX86_CALLTRACE=1</code> environment variable can generate a calltrace (pushing on calls, popping on rets) that can be printed through the function <code>dump_states()</code>, or when an error happens.</p>
 <p>The <code>FELIX86_SLEEP_ERROR=1</code> environment variable will sleep the thread and print the PID on exit to allow for gdb to attach and get a backtrace.</p>
 <p>The <code>FELIX86_CAPTURE_SIGSEGV=1</code> and <code>FELIX86_CAPTURE_SIGABRT=1</code> environment variables work similarly. Some applications rely on guest SIGSEGV signals being handled correctly.</p>
 <p>The <code>FELIX86_ABORT_SIGSEGV=1</code> environment variable will raise a SIGABRT on guest SIGSEGV. This is useful for generating a core dump if core dumps are enabled.</p>
-<p>The <code>FELIX86_ALIGNMENT_CHECK=1</code> environment variable will insert alignment checks on every atomic instruction to catch unaligned atomics that aren&rsquo;t properly handled.</p>
 <p>The <code>FELIX86_PRINT_SIGNALS</code> environment variable will print all guest signals.</p>
 <p>The <code>FELIX86_PRINT_ALL_SIGNALS</code> environment variable will print all signals, including ones used by felix86.</p>
 <p>The <code>FELIX86_STRACE</code> environment variable will print info about all syscalls.</p>

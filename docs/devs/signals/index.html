@@ -647,34 +647,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../users/amdgpu/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    AMDGPU installation guide
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../users/usage-guide/" class="md-nav__link">
         
   
@@ -703,6 +675,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../users/profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profiles and configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../users/steam/" class="md-nav__link">
         
   
@@ -711,6 +711,34 @@
     
   
     Steam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../users/amdgpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AMDGPU installation guide
   
 
     
@@ -1544,11 +1572,11 @@ If a guest signal happens after the <code>add</code> and before the <code>seqz</
 <h2 id="synchronous-signals">Synchronous signals</h2>
 <p>Synchronous signals happen due to an instruction. For example, dividing by zero or accessing a nullptr. Synchronous signals are rarer, but programs like emulators may use signals like SIGSEGV to help with emulation, for example Dolphin can use SIGSEGV to detect memory accesses to I/O components and patch them with a function call.</p>
 <h3 id="considerations_1">Considerations</h3>
-<p>Synchronous signals can&rsquo;t be deferred, they need to be handled immediately, as they happen because of a specific instruction. This gives us an interesting problem. Our <code>gp</code> register points to the <code>rip</code> at the start of the block (usually, it may point to right after a syscall for reasons mentioned above), so how do we get the <code>rip</code> of the actual instruction that faulted?</p>
+<p>Synchronous signals can&rsquo;t be deferred, they need to be handled immediately, as they happen because of a specific instruction. This gives us an interesting problem. Our <code>s11</code> register holds the <code>rip</code> at the start of the block (usually, it may hold the address right after a syscall for reasons mentioned above), so how do we get the <code>rip</code> of the actual instruction that faulted?</p>
 <h3 id="current-solution_1">Current solution</h3>
 <p>Currently, we use a vector that maps each x86 <code>rip</code> to a RISC-V <code>pc</code> for each block. The faulting block is fetched using a map and <code>lower_bound</code>.</p>
 <h3 id="problems_1">Problems</h3>
-<p>While this allows us to fetch the actual <code>rip</code> from the faulting <code>pc</code>, it has a memory overhead. Perhaps a better solution would be identifying all possible faulting points and updating the <code>gp</code> register right before they happen. However, this could incur a performance penalty. Another possibility would be mapping all possible faulting <code>pc</code> values to their <code>rip</code> directly. This should have lower memory overhead, at the expense of having to identify all possible faulting locations. Another idea is to compile the block again in temporary memory to figure out exactly how many RISC-V instructions each x86 instruction takes to find the x86 RIP at the point of the faulting instruction.</p>
+<p>While this allows us to fetch the actual <code>rip</code> from the faulting <code>pc</code>, it has a memory overhead. Perhaps a better solution would be identifying all possible faulting points and updating the <code>s11</code> register right before they happen. However, this could incur a performance penalty. Another possibility would be mapping all possible faulting <code>pc</code> values to their <code>rip</code> directly. This should have lower memory overhead, at the expense of having to identify all possible faulting locations. Another idea is to compile the block again in temporary memory to figure out exactly how many RISC-V instructions each x86 instruction takes to find the x86 RIP at the point of the faulting instruction.</p>
 <h2 id="restartable-syscalls">Restartable syscalls</h2>
 <p>Some syscalls may be restarted in the kernel side after the signal handler. In the kernel, this is handled by setting the return RIP to point back to the syscall in the signal frame, and the RAX to the original value (which is the syscall number). We set <code>state-&gt;in_restartable_syscall</code> for some syscalls like <code>futex</code>, and if the syscall is interrupted and returns with <code>EINTR</code>, we restart it after the signal handler in a similar fashion. The host signal handler doesn&rsquo;t have <code>SA_RESTART</code> set for this reason. By checking if the syscall returned with <code>EINTR</code>, we are able to discern between syscalls that are interruptible based on their arguments, such as <code>read</code> which may be interruptible only if operating on &ldquo;slow&rdquo; devices.</p>
 <p>The reason for <code>state-&gt;in_restartable_syscall</code> is because some syscalls that are interrupted by signals that have <code>SA_RESTART</code> set <strong>do not restart</strong>, such as <code>sigsuspend</code>. For this reason, we explicitly declare which syscalls are restartable.</p>
