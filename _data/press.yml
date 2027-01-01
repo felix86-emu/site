@@ -22,3 +22,7 @@
   title: Run x86-64 games on RISC-V with felix86
   url: https://www.osnews.com/story/142259/run-x86-64-games-on-risc-v-with-felix86/
   image: /images/press/osnews.webp
+- site: Phoronix
+  title: Felix86 Emulator For x86_64 Games/Apps On RISC-V Up To 83% The Native Performance
+  url: https://www.phoronix.com/news/Felix86-83p-Native-Performance
+  image: /images/press/phoronix.webp
