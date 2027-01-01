@@ -1,3 +1,7 @@
+- site: Phoronix
+  title: Felix86 Emulator For x86_64 Games/Apps On RISC-V Up To 83% The Native Performance
+  url: https://www.phoronix.com/news/Felix86-83p-Native-Performance
+  image: /images/press/phoronix.webp
 - site: Tom's Hardware
   title: Steam gaming finally comes to RISC-V — AAA titles like The Witcher 3 and Crysis now playable thanks to revamped emulation tool
   url: https://www.tomshardware.com/pc-components/cpus/steam-comes-to-risc-v-thanks-to-emulation-aaa-titles-like-the-witcher-3-and-crysis-already-playable
@@ -22,7 +26,3 @@
   title: Run x86-64 games on RISC-V with felix86
   url: https://www.osnews.com/story/142259/run-x86-64-games-on-risc-v-with-felix86/
   image: /images/press/osnews.webp
-- site: Phoronix
-  title: Felix86 Emulator For x86_64 Games/Apps On RISC-V Up To 83% The Native Performance
-  url: https://www.phoronix.com/news/Felix86-83p-Native-Performance
-  image: /images/press/phoronix.webp
