@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -51,7 +51,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1501,14 +1501,15 @@
 </span></code></pre></div>
 Make sure to use the correct executable name. The installer script will add some default profiles in <code>00-installation-profiles.toml</code>. </p>
 <p>There&rsquo;s also global profiles. Usage:
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>FELIX86_PROFILE=extreme felix86 --shell
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>FELIX86_PROFILE=fast felix86 --shell
 </span></code></pre></div></p>
 <p>There&rsquo;s currently the following profiles:    </p>
 <ul>
-<li><code>extreme</code> - Enables all optimizations, may break some games that rely on TSO.</li>
-<li><code>safe</code> - Enables safe optimizations and TSO mode.</li>
-<li><code>paranoid</code> - Disable almost all optimizations and enable some slow safety checks.</li>
-<li><code>zink</code> - Enables Vulkan thunking and Zink usage in Mesa.</li>
+<li><code>fastest</code> - Enables all optimizations, may break some games</li>
+<li><code>fast</code> - Enables many optimizations, may break some games</li>
+<li><code>strict</code> - Enables only safe optimizations and TSO</li>
+<li><code>strictest</code> - Disables almost all optimizations</li>
+<li><code>zink</code> - Enables Vulkan thunking and makes Mesa use Zink</li>
 </ul>
 <p>Each of these profiles is a .toml file in <code>$HOME/.config/felix86/profiles</code>. Each profile is a partial or full version of the config file, with some configurations changed. You may create new profiles and pass them to <code>FELIX86_PROFILE</code> as a name (which will look relative to the profile directory) or as an absolute path.</p>
 <h2 id="dxvk">DXVK</h2>

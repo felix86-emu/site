@@ -23,9 +23,12 @@
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}" />
 
 {% capture default_title %}{{ site.name }} — {{ site.description }}{% endcapture %}
+<meta property="og:site_name" content="{{ site.name }}" />
 <meta property="og:title" content="{{ page.title | default: default_title }}" />
 <meta property="twitter:title" content="{{ page.title | default: default_title }}" />
 <meta property="og:image" content="{{ page.image | default: '/images/cropped_logo.png?v=2' | absolute_url }}">
 {% if page.image %}
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 {% endif %}

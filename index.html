@@ -915,7 +915,7 @@ gallery:
       if (greeting) greeting.disconnect();
       greeting = null;
       slide(0, 130, 'ease-in');
-      turn = (turn + 1) % order.length;
+      turn += 1;
       later(peek, rand(900, 1700));
     };
 
@@ -929,7 +929,7 @@ gallery:
       if (touch && e.type === 'pointermove') return;
       pointer.x = e.clientX;
       pointer.y = e.clientY;
-      if (spot && shown > 0 && near(spot, shown)) hide();
+      if (turn < order.length - 1 && spot && shown > 0 && near(spot, shown)) hide();
       if (touch) forget();
     };
 
